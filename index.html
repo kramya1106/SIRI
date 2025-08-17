@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>K Ramya • Portfolio</title>
+  <meta name="description" content="Interactive, modern portfolio of K Ramya — CSE student: Java, Python, C, web dev, BSNL intern. Projects, skills, education, experience & contact."/>
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f4bb.svg" />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <!-- AOS (scroll reveal) -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- tsparticles for interactive bg -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@3.7.1/tsparticles.bundle.min.js"></script>
+
+  <!-- Lottie web (lightweight 3D-ish animation) -->
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+  <style>
+    :root{
+      --bg:#0f1224;         /* deep space */
+      --bg-2:#121637;
+      --card:#171b3a;
+      --text:#e8eaf6;
+      --muted:#b7bde6;
+      --accent:#ffd166;     /* warm accent */
+      --accent-2:#5dd3ff;   /* cool accent */
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    html,body{scroll-behavior:smooth; background: radial-gradient(1000px 600px at 80% -10%, #2a2f6b33, transparent), radial-gradient(700px 400px at -10% 10%, #5dd3ff22, transparent), var(--bg); color:var(--text); font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;}
+    a{color:var(--accent-2)} a:hover{opacity:.9}
+
+    /* Navbar */
+    .navbar{backdrop-filter: blur(8px); background: linear-gradient(180deg, #0f122480, #0f122400);}
+    .navbar .nav-link{color:var(--muted)}
+    .navbar .nav-link.active, .navbar .nav-link:hover{color:var(--accent)}
+
+    /* Hero */
+    #hero{position:relative; min-height:100vh; display:flex; align-items:center;}
+    #tsparticles{position:absolute; inset:0; z-index:0}
+    .hero-inner{position:relative; z-index:1}
+    .hero-tag{font-family:"Fira Code",monospace; color:var(--accent-2)}
+    .glow{filter: drop-shadow(0 0 16px rgba(93, 211, 255, .45));}
+
+    /* Sections */
+    section{padding:90px 0}
+    .section-title{font-weight:700; letter-spacing:.5px}
+    .divider{height:3px; width:80px; background:linear-gradient(90deg,var(--accent),var(--accent-2)); border-radius:99px}
+
+    /* Cards */
+    .cardx{background:linear-gradient(180deg,#1b2047,#131735); border:1px solid #2b2f63; border-radius:var(--radius); box-shadow:var(--shadow); transition:.3s transform, .25s outline-color; outline:1px solid #2b2f63}
+    .cardx:hover{transform:translateY(-6px); outline-color:#5dd3ff80}
+
+    /* Buttons with ripple */
+    .btn-glow{position:relative; overflow:hidden; border:none; border-radius:12px; padding:.75rem 1.15rem; background:linear-gradient(135deg,var(--accent),#ff9d5c); color:#0b0c1a; font-weight:600}
+    .btn-glow:after{content:""; position:absolute; inset:auto; width:0; height:0; border-radius:50%; transform:translate(-50%,-50%); background:#ffffff80; pointer-events:none;}
+
+    /* Progress bars */
+    .progress{height:10px; background:#2a2e61; border-radius:999px}
+    .progress-bar{background:linear-gradient(90deg, var(--accent), var(--accent-2));}
+
+    /* Project cards */
+    .project-card{cursor:pointer; perspective:1000px}
+    .project-card .inner{transform-style:preserve-3d; transition:transform .7s}
+    .project-card:hover .inner{transform:rotateY(180deg)}
+    .front,.back{backface-visibility:hidden; border-radius:var(--radius)}
+    .back{position:absolute; inset:0; transform:rotateY(180deg)}
+
+    /* Timeline */
+    .timeline{position:relative; margin-left:12px}
+    .timeline:before{content:""; position:absolute; left:12px; top:0; bottom:0; width:3px; background:linear-gradient(180deg,var(--accent-2),transparent)}
+    .t-item{position:relative; padding-left:50px}
+    .t-dot{position:absolute; left:3px; top:10px; width:20px; height:20px; background:var(--accent); border-radius:50%; box-shadow:0 0 0 4px #27306b}
+
+    /* Contact */
+    .form-control, .form-select{background:#1b1f45; border:1px solid #30357c; color:var(--text)}
+    .form-control:focus{border-color:var(--accent-2); box-shadow:0 0 0 .25rem #5dd3ff33}
+
+    /* Footer */
+    footer{border-top:1px dashed #2b2f63}
+
+    /* Loader */
+    .pageloader{position:fixed; inset:0; background:radial-gradient(400px 400px at 30% 20%, #5dd3ff30, transparent), var(--bg); display:grid; place-items:center; z-index:9999; transition:opacity .6s ease}
+    .spinner{width:64px; height:64px; border-radius:50%; border:6px solid #2b2f63; border-top-color:var(--accent); animation:spin 1s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+  </style>
+</head>
+<body>
+  <!-- Loader -->
+  <div class="pageloader" id="pageloader" aria-hidden="true">
+    <div class="spinner" role="status" aria-label="Loading"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-white" href="#hero">K RAMYA</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#timeline">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header id="hero">
+    <div id="tsparticles"></div>
+    <div class="container hero-inner">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7" data-aos="fade-right">
+          <span class="hero-tag">Hello, I'm</span>
+          <h1 class="display-4 fw-bold mb-2 glow">K Ramya</h1>
+          <p class="lead text-light-50">Highly motivated Computer Science Engineering student (Saveetha School of Engineering, Chennai) passionate about problem‑solving, web experiences, and emerging tech.</p>
+          <div class="d-flex gap-3 mt-3">
+            <a href="#projects" class="btn btn-glow">See Projects</a>
+            <a href="#contact" class="btn btn-outline-light border-0" style="background:#20255a">Contact Me</a>
+          </div>
+          <div class="d-flex gap-3 mt-4">
+            <a href="mailto:kganeshramya11@gmail.com" class="text-decoration-none"><i class="bi bi-envelope"></i> kganeshramya11@gmail.com</a>
+            <span class="text-secondary">|</span>
+            <span><i class="bi bi-geo-alt"></i> Chennai, India</span>
+            <span class="text-secondary d-none d-md-inline">|</span>
+            <a class="d-none d-md-inline text-decoration-none" href="tel:+917207384985"><i class="bi bi-phone"></i> +91 72073 84985</a>
+          </div>
+        </div>
+        <div class="col-lg-5 text-center" data-aos="zoom-in">
+          <div class="cardx p-4">
+            <lottie-player src="https://assets2.lottiefiles.com/packages/lf20_tno6cg2w.json" background="transparent" speed="1" style="width:100%;height:320px" loop autoplay></lottie-player>
+            <div class="small text-muted">Interactive dev animation</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7" data-aos="fade-up">
+          <h2 class="section-title">Profile</h2>
+          <div class="divider mb-4"></div>
+          <p>Quick learner focused on algorithmic thinking and building delightful UI with clean code. Comfortable with <strong>Java</strong>, <strong>Python</strong>, and <strong>C</strong>. Interested in data science and modern web.</p>
+          <ul class="text-muted">
+            <li><strong>CGPA:</strong> 9.1 (Current)</li>
+            <li><strong>Languages:</strong> English, Hindi, Telugu</li>
+            <li><strong>Hobbies:</strong> Reading, Movies, Exploring places, Dancing</li>
+          </ul>
+          <div class="d-flex gap-3">
+            <a class="text-decoration-none" href="https://github.com/kramya1106" target="_blank" rel="noreferrer"><i class="bi bi-github"></i> GitHub</a>
+            <a class="text-decoration-none" href="https://instagram.com/k_ramya_11" target="_blank" rel="noreferrer"><i class="bi bi-instagram"></i> Instagram</a>
+            <a class="text-decoration-none" href="https://twitter.com/KRamya_11" target="_blank" rel="noreferrer"><i class="bi bi-twitter-x"></i> X/Twitter</a>
+          </div>
+        </div>
+        <div class="col-lg-5" data-aos="fade-left">
+          <div class="cardx p-4 h-100">
+            <h5 class="mb-3">Highlights</h5>
+            <ul class="mb-0">
+              <li>Student Topper Award (Nov 2022)</li>
+              <li>Certificate of Appreciation – Student Topper 2022</li>
+              <li>Industrial Internship – BSNL, Tirupati (7 days)</li>
+              <li>Web Dev Internship – Vimkes Technologies, Chennai (7 days)</li>
+              <li>Python Fundamentals & Data Science Projects – Great Learning</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Skills</h2>
+      <div class="divider mb-5" data-aos="fade-up"></div>
+      <div class="row g-4">
+        <div class="col-md-6" data-aos="fade-right">
+          <div class="cardx p-4">
+            <div class="d-flex justify-content-between"><span>Java (Basics)</span><span class="skill-val" data-value="70">70%</span></div>
+            <div class="progress my-2"><div class="progress-bar" style="width:0%" data-target="70"></div></div>
+            <div class="d-flex justify-content-between mt-3"><span>Python (Basics)</span><span class="skill-val" data-value="65">65%</span></div>
+            <div class="progress my-2"><div class="progress-bar" style="width:0%" data-target="65"></div></div>
+            <div class="d-flex justify-content-between mt-3"><span>C Programming</span><span class="skill-val" data-value="80">80%</span></div>
+            <div class="progress my-2"><div class="progress-bar" style="width:0%" data-target="80"></div></div>
+          </div>
+        </div>
+        <div class="col-md-6" data-aos="fade-left">
+          <div class="cardx p-4 h-100">
+            <h5 class="mb-3">Tools & Interests</h5>
+            <div class="row row-cols-3 g-3">
+              <div class="col"><div class="cardx p-3 text-center">Git</div></div>
+              <div class="col"><div class="cardx p-3 text-center">Bootstrap</div></div>
+              <div class="col"><div class="cardx p-3 text-center">MySQL</div></div>
+              <div class="col"><div class="cardx p-3 text-center">HTML</div></div>
+              <div class="col"><div class="cardx p-3 text-center">CSS</div></div>
+              <div class="col"><div class="cardx p-3 text-center">JS</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Projects</h2>
+      <div class="divider mb-5" data-aos="fade-up"></div>
+      <div class="row g-4">
+        <!-- Project 1 -->
+        <div class="col-md-6 col-lg-4" data-aos="zoom-in">
+          <div class="project-card position-relative">
+            <div class="inner cardx p-0">
+              <div class="front p-4">
+                <h5>Automatic Vegetable Cutter</h5>
+                <p class="text-muted">Weight mechanism + calories checking for healthy cooking.</p>
+                <img class="w-100 rounded" src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=1200&auto=format&fit=crop" alt="project"/>
+              </div>
+              <div class="back p-4 d-flex flex-column justify-content-between">
+                <p>Embedded microcontroller project enabling precise portioning and nutritional insights. Designed UI for usage stats.</p>
+                <button class="btn btn-glow mt-3" data-bs-toggle="modal" data-bs-target="#p1">View details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Project 2 -->
+        <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="100">
+          <div class="project-card position-relative">
+            <div class="inner cardx p-0">
+              <div class="front p-4">
+                <h5>Subduing Crime & Threat Detection</h5>
+                <p class="text-muted">Neural‑network powered anomaly detection.</p>
+                <img class="w-100 rounded" src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop" alt="project"/>
+              </div>
+              <div class="back p-4 d-flex flex-column justify-content-between">
+                <p>Prototyped pipeline for image/video threat recognition; experimented with dataset curation and model evaluation.</p>
+                <button class="btn btn-glow mt-3" data-bs-toggle="modal" data-bs-target="#p2">View details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Project 3 -->
+        <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="150">
+          <div class="project-card position-relative">
+            <div class="inner cardx p-0">
+              <div class="front p-4">
+                <h5>Anti‑Sleep Driver Goggles</h5>
+                <p class="text-muted">Alert system to reduce drowsy‑driving risk.</p>
+                <img class="w-100 rounded" src="https://images.unsplash.com/photo-1493238792000-8113da705763?q=80&w=1200&auto=format&fit=crop" alt="project"/>
+              </div>
+              <div class="back p-4 d-flex flex-column justify-content-between">
+                <p>Sensor‑based detection with audible alerts; low‑power microcontroller and comfortable wearable design.</p>
+                <button class="btn btn-glow mt-3" data-bs-toggle="modal" data-bs-target="#p3">View details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal fade" id="p1" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content" style="background:#121637;color:var(--text)">
+          <div class="modal-header border-0"><h5 class="modal-title">Automatic Vegetable Cutter</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <p>Built a microcontroller‑based cutter that weighs vegetables while slicing, estimating calories per portion. Designed a simple dashboard for logs. Focus: embedded C, sensor calibration, UX.</p>
+            <ul>
+              <li>Technologies: C, Arduino‑compatible MCU, HX711 load cell, LCD UI</li>
+              <li>Role: Firmware + UI + testing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="p2" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content" style="background:#121637;color:var(--text)">
+          <div class="modal-header border-0"><h5 class="modal-title">Subduing Crime & Threat Detection</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <p>Explored a neural network pipeline for basic threat cues in surveillance footage; built data preprocessing scripts and model evaluation notebooks.</p>
+            <ul>
+              <li>Technologies: Python, OpenCV, TensorFlow (experiments)</li>
+              <li>Focus: dataset prep, metrics, confusion analysis</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="p3" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content" style="background:#121637;color:var(--text)">
+          <div class="modal-header border-0"><h5 class="modal-title">Anti‑Sleep Driver Goggles</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <p>Designed a wearable that monitors blink patterns; triggers gentle alarms to keep drivers attentive. Prototype validated in short trials.</p>
+            <ul>
+              <li>Technologies: Microcontroller, IR sensor, buzzer, 3D‑printed frame</li>
+              <li>Focus: power mgmt, ergonomics, test logging</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline (Education & Experience) -->
+  <section id="timeline">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Education & Experience</h2>
+      <div class="divider mb-5" data-aos="fade-up"></div>
+      <div class="timeline">
+        <div class="t-item mb-5" data-aos="fade-up">
+          <span class="t-dot"></span>
+          <h5 class="mb-1">B.E. — Computer Science & Engineering</h5>
+          <div class="text-muted">Saveetha School of Engineering, Chennai • CGPA 9.1 • Oct 2021 — Present</div>
+        </div>
+        <div class="t-item mb-5" data-aos="fade-up" data-aos-delay="100">
+          <span class="t-dot"></span>
+          <h5 class="mb-1">Industrial Internship — BSNL, Tirupati</h5>
+          <div class="text-muted">Network basics & switching • 7 days • Aug 2022</div>
+        </div>
+        <div class="t-item mb-5" data-aos="fade-up" data-aos-delay="200">
+          <span class="t-dot"></span>
+          <h5 class="mb-1">Web Dev Internship — Vimkes Technologies, Chennai</h5>
+          <div class="text-muted">Frontend fundamentals • 7 days • Mar 2023</div>
+        </div>
+        <div class="t-item mb-5" data-aos="fade-up" data-aos-delay="300">
+          <span class="t-dot"></span>
+          <h5 class="mb-1">Board of Intermediate Education</h5>
+          <div class="text-muted">Sai Sri Chaitanya Jr. College, Palamaner • 87% • 2019–2021</div>
+        </div>
+        <div class="t-item" data-aos="fade-up" data-aos-delay="350">
+          <span class="t-dot"></span>
+          <h5 class="mb-1">Secondary Education</h5>
+          <div class="text-muted">Sri Sarada English Medium High School • GPA 9.7 • 2014–2019</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Contact</h2>
+      <div class="divider mb-5" data-aos="fade-up"></div>
+      <div class="row g-4">
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="cardx p-4 h-100">
+            <h5>Let's work together</h5>
+            <p class="text-muted">Have a question or want to collaborate? Send a message — I'll reply shortly.</p>
+            <form id="contactForm" novalidate>
+              <div class="mb-3">
+                <label class="form-label">Your Name</label>
+                <input type="text" class="form-control" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Message</label>
+                <textarea class="form-control" rows="4" required></textarea>
+              </div>
+              <button class="btn btn-glow" type="submit">Send Message</button>
+              <div id="formAlert" class="mt-3" role="alert" hidden></div>
+            </form>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="cardx p-4 h-100">
+            <h5>More ways to reach me</h5>
+            <ul class="list-unstyled mb-0">
+              <li class="mb-2"><i class="bi bi-envelope"></i> <a href="mailto:kganeshramya11@gmail.com">kganeshramya11@gmail.com</a></li>
+              <li class="mb-2"><i class="bi bi-phone"></i> <a href="tel:+917207384985">+91 72073 84985</a></li>
+              <li class="mb-2"><i class="bi bi-geo"></i> Chennai, India</li>
+              <li class="mb-2"><i class="bi bi-github"></i> <a target="_blank" rel="noreferrer" href="https://github.com/kramya1106">github.com/kramya1106</a></li>
+              <li class="mb-2"><i class="bi bi-instagram"></i> <a target="_blank" rel="noreferrer" href="https://instagram.com/k_ramya_11">@k_ramya_11</a></li>
+              <li class="mb-2"><i class="bi bi-twitter-x"></i> <a target="_blank" rel="noreferrer" href="https://twitter.com/KRamya_11">@KRamya_11</a></li>
+            </ul>
+            <img src="/mnt/data/resume.jpg" alt="Resume preview" class="img-fluid rounded mt-3 opacity-75" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-4 text-center text-muted">
+    <div class="container small">© <span id="year"></span> K Ramya — Crafted with Bootstrap, AOS & tsparticles</div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+    // Page loader
+    window.addEventListener('load', () => {
+      const loader=document.getElementById('pageloader');
+      setTimeout(()=> loader.style.opacity=0, 200);
+      setTimeout(()=> loader.remove(), 900);
+    });
+
+    // Init AOS
+    AOS.init({once:true, duration:700, easing:'ease-out-quad'});
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Skill bars animate on scroll
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.querySelectorAll('.progress-bar').forEach(bar=>{
+            const target=bar.getAttribute('data-target');
+            bar.style.width = target + '%';
+          });
+          observer.unobserve(e.target);
+        }
+      })
+    }, {threshold:0.4});
+    document.querySelectorAll('#skills .cardx').forEach(card=> observer.observe(card));
+
+    // Button ripple effect
+    document.querySelectorAll('.btn-glow').forEach(btn=>{
+      btn.addEventListener('click', function(e){
+        const r=this.getBoundingClientRect();
+        const x=e.clientX - r.left, y=e.clientY - r.top;
+        const wave=this.appendChild(document.createElement('span'));
+        wave.style.left=x+'px'; wave.style.top=y+'px';
+        this.style.setProperty('--ripple-x', x+'px');
+        this.style.setProperty('--ripple-y', y+'px');
+        wave.style.position='absolute'; wave.style.width='10px'; wave.style.height='10px'; wave.style.borderRadius='50%'; wave.style.transform='translate(-50%,-50%)'; wave.style.background='rgba(255,255,255,.6)'; wave.style.animation='ripple .6s ease-out';
+        wave.addEventListener('animationend', ()=> wave.remove());
+      })
+    });
+    const style=document.createElement('style');
+    style.textContent=`@keyframes ripple{from{opacity:.8; width:0;height:0} to{opacity:0; width:360px;height:360px}}`;
+    document.head.appendChild(style);
+
+    // Contact form (demo)
+    const form=document.getElementById('contactForm');
+    const alertBox=document.getElementById('formAlert');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      if(!form.checkValidity()){
+        alertBox.hidden=false; alertBox.className='alert alert-danger';
+        alertBox.textContent='Please fill all fields correctly.'; return;
+      }
+      alertBox.hidden=false; alertBox.className='alert alert-success';
+      alertBox.textContent='Thanks! Your message has been captured.';
+      form.reset();
+    });
+
+    // tsparticles background (interactive dots/links)
+    (async () => {
+      const engine = await tsParticles.load({
+        id: 'tsparticles',
+        options: {
+          background: { color: 'transparent'},
+          fullScreen: { enable: false },
+          fpsLimit: 90,
+          detectRetina: true,
+          interactivity: {
+            events: { onHover: { enable: true, mode: 'repulse' }, onClick:{ enable:true, mode:'push' }, resize: true },
+            modes: { repulse: { distance: 120 }, push: { quantity: 2 } }
+          },
+          particles: {
+            number: { value: 70, density: { enable: true, area: 900 } },
+            color: { value: ['#5dd3ff', '#ffd166'] },
+            shape: { type: 'circle' },
+            opacity: { value: 0.5 },
+            size: { value: { min: 1, max: 3 } },
+            move: { enable: true, speed: 1, outModes: { default: 'out' } },
+            links: { enable: true, distance: 140, opacity: 0.3, color: '#b7bde6' }
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
